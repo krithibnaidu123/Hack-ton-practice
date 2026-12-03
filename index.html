@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBridge — Hackathons & Senior Mentorship</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-2: #1b2440;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px 28px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-align: center;
+      min-width: 115px;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+
+    .stat-pill span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Controls / Filters */
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-box input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-box input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-select {
+      width: auto;
+      min-width: 155px;
+      cursor: pointer;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+      box-shadow: var(--shadow);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-online { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .badge-offline { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .badge-hybrid { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+
+    .bookmark-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: 0.2s;
+    }
+
+    .bookmark-btn.saved {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: var(--warning);
+      color: #fbbf24;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .org {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .meta-list strong {
+      color: var(--text);
+      display: block;
+      font-size: 0.86rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      background: var(--surface-2);
+      border-radius: 6px;
+      color: #cbd5e1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .card-actions button {
+      flex: 1;
+    }
+
+    /* Senior Profile Header */
+    .senior-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .senior-bio {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .availability {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Saved / My Hub */
+    .hub-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .hub-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .hub-panel h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hub-item {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 18px 0;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10b981;
+      color: #052e16;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: 0.3s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 22px 18px; }
+      .nav-container { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-badge">CB</div>
+        <span>CampusBridge</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" onclick="switchTab('hackathons', this)">Hackathons & Opps</button>
+        <button class="nav-btn" onclick="switchTab('seniors', this)">Connect with Seniors</button>
+        <button class="nav-btn" onclick="switchTab('hub', this)">My Hub (<span id="hubCount">0</span>)</button>
+      </nav>
+      <button class="btn-primary" onclick="openPostModal()">+ Post Hackathon</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Discover Hackathons. Learn from Seniors.</h1>
+        <p>Your student hub to track upcoming hackathons, fellowships, and competitions—and directly connect with experienced college seniors for team building, mentorship, and career advice.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong id="statHackathons">0</strong>
+          <span>Live Opportunities</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statSeniors">0</strong>
+          <span>Active Seniors</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: HACKATHONS -->
+    <section id="hackathons" class="section active">
+      <div class="controls">
+        <div class="search-box">
+          <input type="text" id="hackSearch" placeholder="Search hackathons, themes (AI, Web3, FinTech), or cities..." oninput="renderHackathons()" />
+        </div>
+        <select id="modeFilter" class="filter-select" onchange="renderHackathons()">
+          <option value="All">All Modes</option>
+          <option value="Online">Online</option>
+          <option value="Offline">In-Person / Offline</option>
+          <option value="Hybrid">Hybrid</option>
+        </select>
+        <select id="domainFilter" class="filter-select" onchange="renderHackathons()">
+          <option value="All">All Domains</option>
+          <option value="AI/ML">AI / ML</option>
+          <option value="Web3">Web3 / Blockchain</option>
+          <option value="Web/App">Web & Mobile</option>
+          <option value="Open Innovation">Open Innovation</option>
+        </select>
+      </div>
+      <div id="hackathonGrid" class="grid"></div>
+    </section>
+
+    <!-- SECTION 2: CONNECT WITH SENIORS -->
+    <section id="seniors" class="section">
+      <div class="controls">
+        <div class="search-box">
+          <input type="text" id="seniorSearch" placeholder="Search seniors by name, company, college, or skill (e.g. React, ML, SIH)..." oninput="renderSeniors()" />
+        </div>
+        <select id="seniorExpertiseFilter" class="filter-select" onchange="renderSeniors()">
+          <option value="All">All Mentorship Areas</option>
+          <option value="Hackathons">Hackathon Winners</option>
+          <option value="Placements">Internships & Placements</option>
+          <option value="AI & Research">AI & Research</option>
+          <option value="Open Source">Open Source / GSoC</option>
+        </select>
+      </div>
+      <div id="seniorGrid" class="grid"></div>
+    </section>
+
+    <!-- SECTION 3: MY HUB (SAVED & REQUESTS) -->
+    <section id="hub" class="section">
+      <div class="hub-columns">
+        <div class="hub-panel">
+          <h2>Saved Hackathons & Opportunities</h2>
+          <div id="savedHackathonsList"></div>
+        </div>
+        <div class="hub-panel">
+          <h2>My Senior Connection Requests</h2>
+          <div id="sentRequestsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: HACKATHON DETAILS -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="detailTitle">Hackathon Title</h2>
+        <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <p id="detailOrg" class="org" style="margin-bottom: 12px;"></p>
+      <p id="detailDesc" style="color: #cbd5e1; margin-bottom: 16px; font-size: 0.94rem;"></p>
+      <div class="meta-list" style="margin-bottom: 16px;">
+        <div><span>Dates</span><strong id="detailDate"></strong></div>
+        <div><span>Location / Mode</span><strong id="detailLocation"></strong></div>
+        <div><span>Prize Pool</span><strong id="detailPrize"></strong></div>
+        <div><span>Team Size</span><strong id="detailTeam"></strong></div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a id="detailLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none; text-align:center; flex:1;">Go to Official Portal</a>
+        <button class="btn-outline" onclick="closeModal('detailModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONNECT WITH SENIOR -->
+  <div id="connectModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Connect with <span id="connectSeniorName">Senior</span></h2>
+        <button class="close-btn" onclick="closeModal('connectModal')">&times;</button>
+      </div>
+      <p id="connectSeniorMeta" class="org" style="margin-bottom: 16px;"></p>
+      <form onsubmit="submitConnectionRequest(event)">
+        <input type="hidden" id="connectSeniorId" />
+        <div class="form-group">
+          <label>Your Name & Year/Branch</label>
+          <input type="text" id="studentName" required placeholder="e.g., Rohan Verma, 2nd Year CSE" />
+        </div>
+        <div class="form-group">
+          <label>What do you need help with?</label>
+          <select id="connectTopic">
+            <option value="Hackathon Guidance & Team Idea Review">Hackathon Guidance & Team Idea Review</option>
+            <option value="Internship / Resume Review">Internship / Resume Review</option>
+            <option value="Tech Stack & Project Architecture">Tech Stack & Project Architecture</option>
+            <option value="1:1 Coffee Chat / Career Advice">1:1 Coffee Chat / Career Advice</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Short Intro Message</label>
+          <textarea id="connectMessage" rows="3" required placeholder="Hi! I saw your profile on CampusBridge. I'm building a project for an upcoming hackathon and would love 10 mins of your feedback..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Send Mentorship Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: POST NEW HACKATHON -->
+  <div id="postModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Share a Hackathon / Opportunity</h2>
+        <button class="close-btn" onclick="closeModal('postModal')">&times;</button>
+      </div>
+      <form onsubmit="submitNewHackathon(event)">
+        <div class="form-group">
+          <label>Event Name</label>
+          <input type="text" id="newHackTitle" required placeholder="e.g., Campus CodeFest 2027" />
+        </div>
+        <div class="form-group">
+          <label>Organizer</label>
+          <input type="text" id="newHackOrg" required placeholder="e.g., ACM Student Chapter / Tech Corp" />
+        </div>
+        <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label>Mode</label>
+            <select id="newHackMode">
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div>
+            <label>Primary Domain</label>
+            <select id="newHackDomain">
+              <option value="AI/ML">AI/ML</option>
+              <option value="Web/App">Web/App</option>
+              <option value="Web3">Web3</option>
+              <option value="Open Innovation">Open Innovation</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label>Location / Platform</label>
+            <input type="text" id="newHackLoc" required placeholder="e.g., Bengaluru / Devfolio" />
+          </div>
+          <div>
+            <label>Prize Pool</label>
+            <input type="text" id="newHackPrize" required placeholder="e.g., ₹2,00,000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Dates / Deadline</label>
+          <input type="text" id="newHackDate" required placeholder="e.g., Jan 18–19, 2027" />
+        </div>
+        <div class="form-group">
+          <label>Registration Link</label>
+          <input type="url" id="newHackUrl" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label>Short Description</label>
+          <textarea id="newHackDesc" rows="2" required placeholder="Themes, eligibility, and key highlights..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Publish Opportunity</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Action completed!</div>
+
+  <script>
+    // Starter Sample Data (Replace or expand via backend/API later)
+    const defaultHackathons = [
+      {
+        id: 1,
+        title: "Smart India Hackathon (SIH) Prep & Internal Round",
+        org: "Ministry of Education & Campus Innovation Cell",
+        mode: "Hybrid",
+        domain: "Open Innovation",
+        location: "Campus Auditorium + Nodal Centers",
+        date: "Jan 15 – Feb 02, 2027",
+        prize: "₹1,00,000 / Problem Statement",
+        teamSize: "6 Members",
+        tags: ["Open Innovation", "GovTech", "Hardware & Software"],
+        url: "https://www.sih.gov.in/",
+        description: "Nationwide problem-solving hackathon addressing real-world challenges from ministries and industries. Great for building full-stack and IoT prototypes."
+      },
+      {
+        id: 2,
+        title: "ETHIndia Campus Builders Track",
+        org: "Devfolio & ETHIndia",
+        mode: "Offline",
+        domain: "Web3",
+        location: "Bengaluru, India",
+        date: "Dec 19 – Dec 21, 2026",
+        prize: "$25,000+ Bounties",
+        teamSize: "1–4 Members",
+        tags: ["Web3", "ZK Proofs", "DeFi", "Smart Contracts"],
+        url: "https://devfolio.co/",
+        description: "48-hour in-person Web3 hackathon with travel grants, mentor office hours, and ecosystem bounties for university builders."
+      },
+      {
+        id: 3,
+        title: "GenAI Agents Global Buildathon",
+        org: "Google Developer Groups & AI Collective",
+        mode: "Online",
+        domain: "AI/ML",
+        location: "Discord & Devpost",
+        date: "Dec 12 – Dec 28, 2026",
+        prize: "$15,000 + Cloud Credits",
+        teamSize: "1–4 Members",
+        tags: ["AI/ML", "LLM Agents", "RAG", "Python"],
+        url: "https://devpost.com/",
+        description: "Build autonomous AI workflows, developer tools, or ed-tech assistants using modern multimodal APIs and vector databases."
+      },
+      {
+        id: 4,
+        title: "FinTech Campus Hack 4.0",
+        org: "Razorpay & College FinTech Club",
+        mode: "Hybrid",
+        domain: "Web/App",
+        location: "Hyderabad / Online Prelim",
+        date: "Jan 24 – Jan 26, 2027",
+        prize: "₹3,50,000 + PPIs",
+        teamSize: "2–4 Members",
+        tags: ["Web/App", "UPI", "Payments", "Security"],
+        url: "https://unstop.com/",
+        description: "Solve micro-lending, fraud detection, and seamless checkout UX challenges. Top teams win Pre-Placement Interviews (PPIs)."
+      },
+      {
+        id: 5,
+        title: "Climate & AgriTech SustainaHack",
+        org: "IIT Alumni Sustainability Hub",
+        mode: "Offline",
+        domain: "AI/ML",
+        location: "Pune, India",
+        date: "Feb 07 – Feb 08, 2027",
+        prize: "₹2,00,000 + Incubation",
+        teamSize: "2–5 Members",
+        tags: ["AI/ML", "IoT", "ClimateTech", "Satellite Data"],
+        url: "https://unstop.com/",
+        description: "Build practical tech solutions for crop health monitoring, water conservation, and rural supply-chain analytics."
+      },
+      {
+        id: 6,
+        title: "OpenSource Winter Sprint",
+        org: "Campus FOSS Community",
+        mode: "Online",
+        domain: "Web/App",
+        location: "GitHub + Campus Discord",
+        date: "Dec 15 – Jan 10, 2027",
+        prize: "Swag + Mentorship",
+        teamSize: "Solo / Pair",
+        tags: ["Web/App", "Open Source", "TypeScript", "GSoC Prep"],
+        url: "https://github.com/",
+        description: "Beginner-friendly sprint designed to help 1st and 2nd-year students make their first real PRs under senior maintainers."
+      }
+    ];
+
+    const seniorsData = [
+      {
+        id: 101,
+        name: "Aarav Sharma",
+        initials: "AS",
+        role: "SDE Intern @ Atlassian • Final Year CSE",
+        expertise: "Hackathons",
+        availability: "Available for weekend pitch reviews",
+        bio: "Winner of SIH & 4x national hackathons. Happy to help juniors refine problem statements, pitch decks, and MVP scope.",
+        skills: ["React", "Node.js", "System Design", "Hackathon Pitching"]
+      },
+      {
+        id: 102,
+        name: "Meera Nair",
+        initials: "MN",
+        role: "AI Research Intern @ Microsoft • 4th Year AI&DS",
+        expertise: "AI & Research",
+        availability: "2 slots open this week",
+        bio: "Published in IEEE & built 3 GenAI hackathon finalists. Ping me for RAG pipelines, dataset curation, or ML internship prep.",
+        skills: ["PyTorch", "LangChain", "Computer Vision", "Research Papers"]
+      },
+      {
+        id: 103,
+        name: "Kabir Malhotra",
+        initials: "KM",
+        role: "GSoC '25 Contributor • 3rd Year IT",
+        expertise: "Open Source",
+        availability: "Active on Discord evenings",
+        bio: "Mentoring 1st & 2nd-year students on Git/GitHub, choosing GSoC orgs, and shipping clean TypeScript/Go PRs.",
+        skills: ["TypeScript", "Go", "Docker", "Open Source"]
+      },
+      {
+        id: 104,
+        name: "Ananya Verma",
+        initials: "AV",
+        role: "Incoming SWE @ Google • Batch of '26",
+        expertise: "Placements",
+        availability: "Resume reviews on Sundays",
+        bio: "Cracked off-campus & on-campus offers. Reach out for DSA roadmaps, resume feedback, or balancing hackathons with CGPA.",
+        skills: ["C++", "DSA", "Resume Review", "Mock Interviews"]
+      },
+      {
+        id: 105,
+        name: "Devansh Kulkarni",
+        initials: "DK",
+        role: "ETHIndia Finalist • 4th Year ECE",
+        expertise: "Hackathons",
+        availability: "Open for Web3 & Hardware queries",
+        bio: "Built DeFi and IoT hardware prototypes across 7 hackathons. Can help you find teammates and avoid common demo-day mistakes.",
+        skills: ["Solidity", "Next.js", "Arduino", "Product UI"]
+      }
+    ];
+
+    // State backed by localStorage
+    let hackathons = JSON.parse(localStorage.getItem("cb_hackathons")) || defaultHackathons;
+    let savedIds = JSON.parse(localStorage.getItem("cb_saved_ids")) || [];
+    let requests = JSON.parse(localStorage.getItem("cb_requests")) || [];
+
+    function saveState() {
+      localStorage.setItem("cb_hackathons", JSON.stringify(hackathons));
+      localStorage.setItem("cb_saved_ids", JSON.stringify(savedIds));
+      localStorage.setItem("cb_requests", JSON.stringify(requests));
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById("statHackathons").textContent = hackathons.length;
+      document.getElementById("statSeniors").textContent = seniorsData.length;
+      document.getElementById("hubCount").textContent = savedIds.length + requests.length;
+    }
+
+    function switchTab(sectionId, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(sectionId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (sectionId === "hub") renderHub();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // Render Hackathons
+    function renderHackathons() {
+      const query = document.getElementById("hackSearch").value.toLowerCase();
+      const mode = document.getElementById("modeFilter").value;
+      const domain = document.getElementById("domainFilter").value;
+      const grid = document.getElementById("hackathonGrid");
+
+      const filtered = hackathons.filter(h => {
+        const matchesQuery =
+          h.title.toLowerCase().includes(query) ||
+          h.org.toLowerCase().includes(query) ||
+          h.location.toLowerCase().includes(query) ||
+          h.tags.some(t => t.toLowerCase().includes(query));
+        const matchesMode = mode === "All" || h.mode === mode;
+        const matchesDomain = domain === "All" || h.domain === domain;
+        return matchesQuery && matchesMode && matchesDomain;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No hackathons match your filters. Try clearing your search!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(h => {
+        const isSaved = savedIds.includes(h.id);
+        const badgeClass = h.mode === "Online" ? "badge-online" : h.mode === "Offline" ? "badge-offline" : "badge-hybrid";
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge ${badgeClass}">${h.mode} • ${h.domain}</span>
+                <button class="bookmark-btn ${isSaved ? 'saved' : ''}" onclick="toggleBookmark(${h.id})">
+                  ${isSaved ? '★ Saved' : '☆ Save'}
+                </button>
+              </div>
+              <h3 style="margin-top:12px;">${escapeHTML(h.title)}</h3>
+              <p class="org">${escapeHTML(h.org)}</p>
+            </div>
+
+            <div class="meta-list">
+              <div><span>Dates</span><strong>${escapeHTML(h.date)}</strong></div>
+              <div><span>Location</span><strong>${escapeHTML(h.location)}</strong></div>
+              <div><span>Prize Pool</span><strong>${escapeHTML(h.prize)}</strong></div>
+              <div><span>Team</span><strong>${escapeHTML(h.teamSize)}</strong></div>
+            </div>
+
+            <div class="tags">
+              ${h.tags.map(t => `<span class="tag">${escapeHTML(t)}</span>`).join("")}
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-primary" onclick="openDetailModal(${h.id})">View Details</button>
+              <button class="btn-outline" onclick="switchTab('seniors', document.querySelectorAll('.nav-btn')[1])">Find a Mentor</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleBookmark(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+        showToast("Removed from My Hub");
+      } else {
+        savedIds.push(id);
+        showToast("Hackathon saved to My Hub!");
+      }
+      saveState();
+      renderHackathons();
+      renderHub();
+    }
+
+    // Render Seniors
+    function renderSeniors() {
+      const query = document.getElementById("seniorSearch").value.toLowerCase();
+      const expertise = document.getElementById("seniorExpertiseFilter").value;
+      const grid = document.getElementById("seniorGrid");
+
+      const filtered = seniorsData.filter(s => {
+        const matchesQuery =
+          s.name.toLowerCase().includes(query) ||
+          s.role.toLowerCase().includes(query) ||
+          s.bio.toLowerCase().includes(query) ||
+          s.skills.some(sk => sk.toLowerCase().includes(query));
+        const matchesExp = expertise === "All" || s.expertise === expertise;
+        return matchesQuery && matchesExp;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No senior mentors found for that search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => {
+        const alreadyRequested = requests.some(r => r.seniorId === s.id);
+        return `
+          <article class="card">
+            <div class="senior-header">
+              <div class="avatar">${escapeHTML(s.initials)}</div>
+              <div>
+                <h3>${escapeHTML(s.name)}</h3>
+                <p class="org">${escapeHTML(s.role)}</p>
+                <span class="availability">● ${escapeHTML(s.availability)}</span>
+              </div>
+            </div>
+
+            <p class="senior-bio">${escapeHTML(s.bio)}</p>
+
+            <div class="tags">
+              ${s.skills.map(sk => `<span class="tag">${escapeHTML(sk)}</span>`).join("")}
+            </div>
+
+            <div class="card-actions">
+              <button class="btn-primary" onclick="openConnectModal(${s.id})">
+                ${alreadyRequested ? '✓ Request Sent (Send Another)' : 'Connect / Ask for Help'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Render My Hub
+    function renderHub() {
+      const savedContainer = document.getElementById("savedHackathonsList");
+      const reqContainer = document.getElementById("sentRequestsList");
+
+      const savedList = hackathons.filter(h => savedIds.includes(h.id));
+      if (!savedList.length) {
+        savedContainer.innerHTML = `<p class="empty-state">No saved hackathons yet. Click "☆ Save" on any event to track deadlines here.</p>`;
+      } else {
+        savedContainer.innerHTML = savedList.map(h => `
+          <div class="hub-item">
+            <div>
+              <strong>${escapeHTML(h.title)}</strong>
+              <div class="org">${escapeHTML(h.date)} • ${escapeHTML(h.location)}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-outline" onclick="openDetailModal(${h.id})">View</button>
+              <button class="btn-outline" onclick="toggleBookmark(${h.id})">Remove</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (!requests.length) {
+        reqContainer.innerHTML = `<p class="empty-state">You haven't connected with any seniors yet. Visit "Connect with Seniors" to introduce yourself!</p>`;
+      } else {
+        reqContainer.innerHTML = requests.map((r, idx) => `
+          <div class="hub-item" style="align-items:flex-start;">
+            <div>
+              <strong>To: ${escapeHTML(r.seniorName)}</strong>
+              <div class="org">${escapeHTML(r.topic)} • ${escapeHTML(r.sentAt)}</div>
+              <p style="font-size:0.84rem; color:#cbd5e1; margin-top:4px;">"${escapeHTML(r.message)}"</p>
+            </div>
+            <button class="btn-outline" onclick="cancelRequest(${idx})">Withdraw</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    function cancelRequest(idx) {
+      requests.splice(idx, 1);
+      saveState();
+      renderHub();
+      renderSeniors();
+      showToast("Connection request withdrawn");
+    }
+
+    // Modals
+    function openDetailModal(id) {
+      const h = hackathons.find(item => item.id === id);
+      if (!h) return;
+      document.getElementById("detailTitle").textContent = h.title;
+      document.getElementById("detailOrg").textContent = "Organized by " + h.org;
+      document.getElementById("detailDesc").textContent = h.description;
+      document.getElementById("detailDate").textContent = h.date;
+      document.getElementById("detailLocation").textContent = `${h.location} (${h.mode})`;
+      document.getElementById("detailPrize").textContent = h.prize;
+      document.getElementById("detailTeam").textContent = h.teamSize;
+      document.getElementById("detailLink").href = h.url || "#";
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openConnectModal(seniorId) {
+      const s = seniorsData.find(item => item.id === seniorId);
+      if (!s) return;
+      document.getElementById("connectSeniorId").value = s.id;
+      document.getElementById("connectSeniorName").textContent = s.name;
+      document.getElementById("connectSeniorMeta").textContent = s.role;
+      document.getElementById("connectModal").classList.add("open");
+    }
+
+    function submitConnectionRequest(e) {
+      e.preventDefault();
+      const seniorId = Number(document.getElementById("connectSeniorId").value);
+      const senior = seniorsData.find(s => s.id === seniorId);
+      const studentName = document.getElementById("studentName").value.trim();
+      const topic = document.getElementById("connectTopic").value;
+      const message = document.getElementById("connectMessage").value.trim();
+
+      requests.unshift({
+        seniorId,
+        seniorName: senior.name,
+        studentName,
+        topic,
+        message,
+        sentAt: new Date().toLocaleDateString()
+      });
+
+      saveState();
+      closeModal("connectModal");
+      e.target.reset();
+      renderSeniors();
+      showToast(`Request sent to ${senior.name}!`);
+    }
+
+    function openPostModal() {
+      document.getElementById("postModal").classList.add("open");
+    }
+
+    function submitNewHackathon(e) {
+      e.preventDefault();
+      const newHack = {
+        id: Date.now(),
+        title: document.getElementById("newHackTitle").value.trim(),
+        org: document.getElementById("newHackOrg").value.trim(),
+        mode: document.getElementById("newHackMode").value,
+        domain: document.getElementById("newHackDomain").value,
+        location: document.getElementById("newHackLoc").value.trim(),
+        prize: document.getElementById("newHackPrize").value.trim(),
+        date: document.getElementById("newHackDate").value.trim(),
+        teamSize: "1–4 Members",
+        tags: [document.getElementById("newHackDomain").value, document.getElementById("newHackMode").value],
+        url: document.getElementById("newHackUrl").value.trim() || "#",
+        description: document.getElementById("newHackDesc").value.trim()
+      };
+
+      hackathons.unshift(newHack);
+      saveState();
+      closeModal("postModal");
+      e.target.reset();
+      switchTab("hackathons", document.querySelectorAll(".nav-btn")[0]);
+      renderHackathons();
+      showToast("Hackathon published to the board!");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Close modal on outside click
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Initialize
+    updateStats();
+    renderHackathons();
+    renderSeniors();
+  </script>
+</body>
+</html>
